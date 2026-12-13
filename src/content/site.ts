@@ -10,10 +10,9 @@ export const SITE_META: SiteMeta = {
   location: 'Palakkad, Kerala, India',
   ogImagePath: 'og-image.png',
   navItems: [
-    { id: 'capabilities', label: 'Capabilities', href: '#capabilities' },
-    { id: 'skills', label: 'Skills', href: '#skills' },
-    { id: 'work', label: 'Work', href: '#work' },
+    { id: 'about', label: 'About me', href: '#capabilities' },
     { id: 'experience', label: 'Experience', href: '#experience' },
+    { id: 'skills', label: 'Skills', href: '#skills' },
     { id: 'education', label: 'Education', href: '#education' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ],

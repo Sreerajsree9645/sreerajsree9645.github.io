@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from 'react';
 
-export function useReveal(ref: RefObject<HTMLElement | null>): void {
+export function useReveal(ref: RefObject<HTMLElement | null>, delayMs = 0): void {
   useEffect(() => {
     const element = ref.current;
     if (!element) {
@@ -13,10 +13,11 @@ export function useReveal(ref: RefObject<HTMLElement | null>): void {
     }
 
     const rect = element.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.94) {
+    if (rect.top < window.innerHeight * 0.96) {
       return;
     }
 
+    element.style.setProperty('--reveal-delay', `${String(delayMs)}ms`);
     element.dataset.reveal = 'pending';
 
     const observer = new IntersectionObserver(
@@ -29,12 +30,12 @@ export function useReveal(ref: RefObject<HTMLElement | null>): void {
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' },
     );
 
     observer.observe(element);
     return () => {
       observer.disconnect();
     };
-  }, [ref]);
+  }, [ref, delayMs]);
 }
