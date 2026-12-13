@@ -108,3 +108,53 @@ const DEFAULT_SKILL_VISUAL: SkillVisual = {
 export function getSkillVisual(iconKey: string): SkillVisual {
   return SKILL_VISUAL_MAP[iconKey] ?? DEFAULT_SKILL_VISUAL;
 }
+
+const TECH_NAME_TO_KEY: Record<string, string> = {
+  react: 'react',
+  'react.js': 'react',
+  'react native': 'reactnative',
+  expo: 'expo',
+  angular: 'angular',
+  angularjs: 'angularjs',
+  'tanstack query': 'reactquery',
+  'tanstack react query': 'reactquery',
+  zustand: 'zustand',
+  'tailwind css': 'tailwind',
+  pwa: 'pwa',
+  typescript: 'typescript',
+  javascript: 'javascript',
+  'node.js': 'nodejs',
+  fastify: 'fastify',
+  'express.js': 'express',
+  zod: 'zod',
+  jwt: 'jwt',
+  python: 'python',
+  'rest apis': 'api',
+  'restful apis': 'api',
+  postgresql: 'postgresql',
+  mongodb: 'mongodb',
+  redis: 'redis',
+  sqlite: 'sqlite',
+  'drizzle orm': 'drizzle',
+  'prisma orm': 'prisma',
+  aws: 'aws',
+  linux: 'linux',
+  nginx: 'nginx',
+  apache: 'apache',
+  docker: 'docker',
+  'github actions': 'githubactions',
+  'azure devops': 'azuredevops',
+  git: 'git',
+  bash: 'bash',
+  vitest: 'vitest',
+  postman: 'postman',
+  'google gemini': 'gemini',
+  'claude code': 'claude',
+  'llm apis': 'ai',
+  'context processing': 'ai',
+};
+
+export function getTechVisualByName(name: string): SkillVisual {
+  const key = TECH_NAME_TO_KEY[name.toLowerCase()];
+  return key ? getSkillVisual(key) : DEFAULT_SKILL_VISUAL;
+}

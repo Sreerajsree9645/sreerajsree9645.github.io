@@ -59,7 +59,6 @@
 .capCard {
   position: relative;
   overflow: hidden;
-  border-top: 3px solid var(--color-accent-mid);
   padding: var(--space-4);
   aspect-ratio: 1 / 1;
   display: flex;
@@ -67,7 +66,6 @@
 
 .capCard:hover {
   box-shadow: var(--shadow-md);
-  border-color: var(--color-accent-light);
 }
 
 .capInner {
