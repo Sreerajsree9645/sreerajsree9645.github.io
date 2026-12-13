@@ -92,11 +92,6 @@ export function Hero({ profile, marqueeItems }: HeroProps) {
                 );
               })}
             </ul>
-
-            <div className={styles.meta}>
-              <span>{profile.location}</span>
-              <span>3+ years in production software engineering</span>
-            </div>
           </div>
 
           <div className={styles.visualStage}>

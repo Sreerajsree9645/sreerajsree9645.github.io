@@ -1,7 +1,7 @@
 .wrapper {
   position: fixed;
-  right: calc(var(--space-5) + env(safe-area-inset-right, 0px));
-  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  right: calc(var(--space-6) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--space-16) + var(--space-2) + env(safe-area-inset-bottom, 0px));
   z-index: var(--z-floating);
   display: flex;
   flex-direction: column;
