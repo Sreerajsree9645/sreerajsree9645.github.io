@@ -1,3 +1,4 @@
+import manPortrait from '../assets/man-optimized.webp';
 import type { Profile } from '../types/portfolio';
 
 export const PROFILE: Profile = {
@@ -12,7 +13,8 @@ export const PROFILE: Profile = {
   resumeUrl: './resume.pdf',
   resumeFileName: 'Sreeraj_T_Resume.pdf',
   isResumeExternal: false,
-  portraitAlt: 'Portrait placeholder template for Sreeraj T',
+  portraitSrc: manPortrait,
+  portraitAlt: '3D developer portrait illustration for Sreeraj T',
   contactInvitation:
     'I am open to full-time software engineering roles and select freelance builds covering web/mobile frontends, backend APIs, and cloud deployments.',
   availabilityNote: 'Based in Palakkad, Kerala, India · Available for remote and hybrid teams',

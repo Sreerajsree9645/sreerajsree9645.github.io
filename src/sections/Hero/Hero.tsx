@@ -21,22 +21,22 @@ export function Hero({ profile }: HeroProps) {
         <div className={styles.radialWash} />
         <svg
           className={styles.orbitSvg}
-          viewBox="0 0 1200 600"
+          viewBox="0 0 1200 720"
           preserveAspectRatio="none"
           fill="none"
         >
           <path
-            d="M-60 480 C 260 540, 560 320, 820 80"
+            d="M-60 580 C 260 640, 560 380, 840 90"
             className={styles.orbitLine}
             strokeWidth="1.2"
           />
           <path
-            d="M-40 560 C 340 590, 680 390, 980 40"
+            d="M-40 660 C 340 690, 680 450, 980 50"
             className={styles.orbitLine}
             strokeWidth="1"
           />
           <path
-            d="M520 120 C 780 20, 1020 120, 1240 280"
+            d="M520 140 C 780 30, 1020 140, 1240 320"
             className={styles.orbitLine}
             strokeWidth="1.2"
           />
@@ -109,20 +109,22 @@ export function Hero({ profile }: HeroProps) {
           <span className={styles.accentDotTop} aria-hidden="true" />
           <span className={styles.accentDotBottom} aria-hidden="true" />
 
-          <figure className={styles.portraitFrame}>
-            {profile.portraitSrc ? (
+          {profile.portraitSrc ? (
+            <figure className={styles.cutoutWrap}>
               <img
                 src={profile.portraitSrc}
                 alt={profile.portraitAlt}
-                width={320}
-                height={360}
-                className={styles.portraitImage}
+                width={768}
+                height={768}
+                className={styles.cutoutImage}
                 fetchPriority="high"
               />
-            ) : (
+            </figure>
+          ) : (
+            <figure className={styles.portraitFallback}>
               <PortraitTemplate initials={profile.initials} label={profile.portraitAlt} />
-            )}
-          </figure>
+            </figure>
+          )}
         </div>
       </div>
     </section>

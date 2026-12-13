@@ -1,7 +1,10 @@
 .hero {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 5.25rem);
   overflow: hidden;
-  padding-block: var(--space-12) var(--space-16);
+  padding-block: var(--space-10) var(--space-12);
 }
 
 .backdrop {
@@ -13,10 +16,10 @@
 
 .radialWash {
   position: absolute;
-  top: -12%;
-  left: 22%;
-  width: min(46rem, 90vw);
-  height: min(46rem, 90vw);
+  top: -8%;
+  left: 20%;
+  width: min(50rem, 95vw);
+  height: min(50rem, 95vw);
   border-radius: var(--radius-full);
   background: radial-gradient(circle, var(--color-hero-wash) 0%, transparent 68%);
 }
@@ -37,13 +40,13 @@
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-12);
+  gap: var(--space-10);
   align-items: center;
 }
 
 .content {
   min-width: 0;
-  max-width: 39rem;
+  max-width: 41rem;
 }
 
 .eyebrow {
@@ -68,7 +71,7 @@
 }
 
 .heading {
-  font-size: var(--text-hero);
+  font-size: clamp(2.35rem, 4.8vw, 3.85rem);
   line-height: 1.08;
   margin-bottom: var(--space-5);
 }
@@ -87,7 +90,7 @@
 .roleLine {
   display: block;
   margin-top: var(--space-2);
-  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.5rem, 3.3vw, 2.75rem);
   font-weight: 600;
   color: var(--color-accent);
 }
@@ -96,7 +99,7 @@
   font-size: var(--text-lg);
   color: var(--color-text-secondary);
   margin-bottom: var(--space-6);
-  max-width: 35rem;
+  max-width: 36rem;
 }
 
 .actions {
@@ -159,31 +162,30 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(100%, 24rem);
+  width: min(100%, 29rem);
+  aspect-ratio: 1;
   margin-inline: auto;
-  padding: var(--space-4);
 }
 
 .circleOrb {
   position: absolute;
-  width: 88%;
-  aspect-ratio: 1;
+  inset: 4%;
   border-radius: var(--radius-full);
   background: radial-gradient(
-    circle at 35% 30%,
+    circle at 38% 32%,
     var(--color-accent-tint) 0%,
-    var(--color-hero-orb) 65%,
-    transparent 100%
+    var(--color-hero-orb) 68%,
+    rgba(194, 196, 255, 0.14) 100%
   );
   z-index: 0;
 }
 
 .accentSquareTop {
   position: absolute;
-  top: 10%;
-  left: 8%;
-  width: 2.35rem;
-  height: 2.35rem;
+  top: 12%;
+  left: 9%;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: var(--radius-md);
   background-color: var(--blue-500);
   transform: rotate(-16deg);
@@ -195,8 +197,8 @@
   position: absolute;
   top: 38%;
   right: 4%;
-  width: 1.85rem;
-  height: 1.85rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: var(--radius-sm);
   background-color: var(--blue-300);
   transform: rotate(22deg);
@@ -206,9 +208,9 @@
 .accentDotLeft {
   position: absolute;
   bottom: 18%;
-  left: 6%;
-  width: 0.65rem;
-  height: 0.65rem;
+  left: 7%;
+  width: 0.7rem;
+  height: 0.7rem;
   border-radius: var(--radius-full);
   background-color: var(--blue-400);
   z-index: 2;
@@ -216,10 +218,10 @@
 
 .accentDotTop {
   position: absolute;
-  top: 18%;
-  right: 14%;
-  width: 0.55rem;
-  height: 0.55rem;
+  top: 19%;
+  right: 15%;
+  width: 0.6rem;
+  height: 0.6rem;
   border-radius: var(--radius-full);
   background-color: var(--blue-500);
   z-index: 2;
@@ -227,19 +229,39 @@
 
 .accentDotBottom {
   position: absolute;
-  bottom: 24%;
-  right: 8%;
-  width: 0.85rem;
-  height: 0.85rem;
+  bottom: 22%;
+  right: 9%;
+  width: 0.9rem;
+  height: 0.9rem;
   border-radius: var(--radius-full);
   background-color: var(--blue-400);
   z-index: 2;
 }
 
-.portraitFrame {
+.cutoutWrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 18rem);
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cutoutImage {
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 14px 28px rgba(0, 74, 255, 0.14));
+}
+
+.portraitFallback {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 19rem);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-glass-border);
   background-color: var(--color-surface);
@@ -247,21 +269,14 @@
   box-shadow: var(--shadow-md);
 }
 
-.portraitImage {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 8 / 9;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-}
-
 @media (min-width: 56rem) {
   .hero {
-    padding-block: var(--space-16) var(--space-20);
+    min-height: calc(100svh - 5.5rem);
+    padding-block: var(--space-12) var(--space-16);
   }
 
   .grid {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
     gap: var(--space-12);
   }
 
