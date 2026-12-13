@@ -1,0 +1,41 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.item {
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--color-border-strong);
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.degree {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-1);
+}
+
+.institution {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+.status {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}

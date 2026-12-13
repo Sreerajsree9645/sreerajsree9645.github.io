@@ -1,0 +1,32 @@
+.svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 9;
+  border-radius: var(--radius-md);
+}
+
+.bg {
+  fill: var(--color-surface-subtle);
+}
+
+.gridLine {
+  stroke: var(--color-border);
+}
+
+.frame {
+  stroke: var(--color-border-strong);
+}
+
+.accentStroke {
+  stroke: var(--color-accent);
+}
+
+.badge {
+  fill: var(--color-accent-subtle);
+  stroke: var(--color-accent);
+}
+
+.initials {
+  fill: var(--color-accent);
+  font-family: var(--font-heading);
+}
