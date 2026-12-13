@@ -1,21 +1,19 @@
-import type { SkillGroup } from '../../types/portfolio';
+import type { SkillItem } from '../../types/portfolio';
 import { cn } from '../../utils/cn';
 import { getSkillVisual } from '../../utils/skillIcons';
 import styles from './SkillMarquee.module.css';
 
 interface SkillMarqueeProps {
-  groups: SkillGroup[];
+  items: SkillItem[];
 }
 
-export function SkillMarquee({ groups }: SkillMarqueeProps) {
-  const skills = groups.flatMap((group) => group.items);
-
+export function SkillMarquee({ items }: SkillMarqueeProps) {
   return (
-    <section className={styles.marqueeSection} aria-label="Technology overview">
+    <section className={styles.marqueeSection} aria-label="Core technologies">
       <div className={styles.viewport}>
         <div className={styles.track}>
           <ul className={styles.group}>
-            {skills.map((skill) => {
+            {items.map((skill) => {
               const { Icon } = getSkillVisual(skill.iconKey);
               return (
                 <li key={skill.name} className={styles.item}>
@@ -27,7 +25,7 @@ export function SkillMarquee({ groups }: SkillMarqueeProps) {
           </ul>
 
           <ul className={cn(styles.group, styles.groupDuplicate)} aria-hidden="true">
-            {skills.map((skill) => {
+            {items.map((skill) => {
               const { Icon } = getSkillVisual(skill.iconKey);
               return (
                 <li key={`dup-${skill.name}`} className={styles.item}>

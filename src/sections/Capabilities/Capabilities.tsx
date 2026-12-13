@@ -15,7 +15,7 @@ export function Capabilities({ items }: CapabilitiesProps) {
       <div className="container">
         <Reveal>
           <SectionHeader
-            kicker="About & Capabilities"
+            kicker="Capabilities"
             title="What I can build"
             lead="Production engineering across frontend portals, backend services, cloud infrastructure, and AI workflows."
             headingId="capabilities-heading"

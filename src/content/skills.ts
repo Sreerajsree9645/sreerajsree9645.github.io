@@ -1,21 +1,32 @@
-import type { SkillGroup } from '../types/portfolio';
+import type { SkillGroup, SkillItem } from '../types/portfolio';
 
+// Ordered: Backend -> Cloud -> Frontend -> Database -> Rest (DevOps/Testing/AI), key technologies only.
+export const KEY_TECH_MARQUEE: SkillItem[] = [
+  { name: 'Node.js', iconKey: 'nodejs' },
+  { name: 'TypeScript', iconKey: 'typescript' },
+  { name: 'Fastify', iconKey: 'fastify' },
+  { name: 'Express.js', iconKey: 'express' },
+  { name: 'Python', iconKey: 'python' },
+  { name: 'AWS', iconKey: 'aws' },
+  { name: 'Linux', iconKey: 'linux' },
+  { name: 'Nginx', iconKey: 'nginx' },
+  { name: 'React.js', iconKey: 'react' },
+  { name: 'React Native', iconKey: 'reactnative' },
+  { name: 'Angular', iconKey: 'angular' },
+  { name: 'TanStack Query', iconKey: 'reactquery' },
+  { name: 'Tailwind CSS', iconKey: 'tailwind' },
+  { name: 'PostgreSQL', iconKey: 'postgresql' },
+  { name: 'MongoDB', iconKey: 'mongodb' },
+  { name: 'Redis', iconKey: 'redis' },
+  { name: 'Drizzle ORM', iconKey: 'drizzle' },
+  { name: 'Docker', iconKey: 'docker' },
+  { name: 'GitHub Actions', iconKey: 'githubactions' },
+  { name: 'Vitest', iconKey: 'vitest' },
+  { name: 'Google Gemini', iconKey: 'gemini' },
+];
+
+// Ordered: Backend -> Frontend -> Cloud -> DevOps -> Databases.
 export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    id: 'frontend-mobile',
-    title: 'Front End & Mobile',
-    items: [
-      { name: 'React.js', iconKey: 'react' },
-      { name: 'React Native', iconKey: 'reactnative' },
-      { name: 'Expo', iconKey: 'expo' },
-      { name: 'Angular', iconKey: 'angular' },
-      { name: 'AngularJS', iconKey: 'angularjs' },
-      { name: 'TanStack React Query', iconKey: 'reactquery' },
-      { name: 'Zustand', iconKey: 'zustand' },
-      { name: 'Tailwind CSS', iconKey: 'tailwind' },
-      { name: 'PWA', iconKey: 'pwa' },
-    ],
-  },
   {
     id: 'backend',
     title: 'Back End & APIs',
@@ -33,16 +44,18 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    id: 'database',
-    title: 'Databases & Caching',
+    id: 'frontend-mobile',
+    title: 'Front End & Mobile',
     items: [
-      { name: 'PostgreSQL', iconKey: 'postgresql' },
-      { name: 'MongoDB', iconKey: 'mongodb' },
-      { name: 'Redis', iconKey: 'redis' },
-      { name: 'SQLite', iconKey: 'sqlite' },
-      { name: 'Drizzle ORM', iconKey: 'drizzle' },
-      { name: 'Prisma ORM', iconKey: 'prisma' },
-      { name: 'SQL & Migrations', iconKey: 'database' },
+      { name: 'React.js', iconKey: 'react' },
+      { name: 'React Native', iconKey: 'reactnative' },
+      { name: 'Expo', iconKey: 'expo' },
+      { name: 'Angular', iconKey: 'angular' },
+      { name: 'AngularJS', iconKey: 'angularjs' },
+      { name: 'TanStack React Query', iconKey: 'reactquery' },
+      { name: 'Zustand', iconKey: 'zustand' },
+      { name: 'Tailwind CSS', iconKey: 'tailwind' },
+      { name: 'PWA', iconKey: 'pwa' },
     ],
   },
   {
@@ -72,6 +85,19 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Google Gemini', iconKey: 'gemini' },
       { name: 'Claude Code', iconKey: 'claude' },
       { name: 'Multi-LLM Orchestration', iconKey: 'ai' },
+    ],
+  },
+  {
+    id: 'database',
+    title: 'Databases & Caching',
+    items: [
+      { name: 'PostgreSQL', iconKey: 'postgresql' },
+      { name: 'MongoDB', iconKey: 'mongodb' },
+      { name: 'Redis', iconKey: 'redis' },
+      { name: 'SQLite', iconKey: 'sqlite' },
+      { name: 'Drizzle ORM', iconKey: 'drizzle' },
+      { name: 'Prisma ORM', iconKey: 'prisma' },
+      { name: 'SQL & Migrations', iconKey: 'database' },
     ],
   },
 ];

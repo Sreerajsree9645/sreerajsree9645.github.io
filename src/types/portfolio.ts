@@ -76,6 +76,23 @@ export interface EducationItem {
   status?: string;
 }
 
+export interface AboutMetric {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface AboutFact {
+  label: string;
+  value: string;
+}
+
+export interface AboutContent {
+  paragraphs: string[];
+  metrics: AboutMetric[];
+  facts: AboutFact[];
+}
+
 export interface NavItem {
   id: string;
   label: string;

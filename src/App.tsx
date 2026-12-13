@@ -2,14 +2,16 @@ import { MotionConfig } from 'motion/react';
 import { ConnectButton } from './components/layout/ConnectButton/ConnectButton';
 import { Footer } from './components/layout/Footer/Footer';
 import { Header } from './components/layout/Header/Header';
+import { ABOUT_CONTENT } from './content/about';
 import { CAPABILITIES } from './content/capabilities';
 import { EDUCATION } from './content/education';
 import { EXPERIENCE } from './content/experience';
 import { PROFILE } from './content/profile';
 import { PROJECTS } from './content/projects';
 import { SITE_META } from './content/site';
-import { ENGINEERING_PRACTICES, SKILL_GROUPS } from './content/skills';
+import { ENGINEERING_PRACTICES, KEY_TECH_MARQUEE, SKILL_GROUPS } from './content/skills';
 import { useTheme } from './hooks/useTheme';
+import { About } from './sections/About/About';
 import { Capabilities } from './sections/Capabilities/Capabilities';
 import { Contact } from './sections/Contact/Contact';
 import { Education } from './sections/Education/Education';
@@ -38,7 +40,8 @@ export function App() {
 
       <main id="main-content">
         <Hero profile={PROFILE} />
-        <SkillMarquee groups={SKILL_GROUPS} />
+        <SkillMarquee items={KEY_TECH_MARQUEE} />
+        <About content={ABOUT_CONTENT} />
         <Capabilities items={CAPABILITIES} />
         <Skills groups={SKILL_GROUPS} practices={ENGINEERING_PRACTICES} />
         <Work projects={PROJECTS} />

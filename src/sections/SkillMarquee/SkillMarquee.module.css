@@ -21,7 +21,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: scrollLeftToRight 38s linear infinite;
+  animation: scrollRightToLeft 56s linear infinite;
 }
 
 .viewport:hover .track {
@@ -63,12 +63,12 @@
   letter-spacing: 0.02em;
 }
 
-@keyframes scrollLeftToRight {
+@keyframes scrollRightToLeft {
   0% {
-    transform: translateX(-50%);
+    transform: translateX(0);
   }
   100% {
-    transform: translateX(0);
+    transform: translateX(-50%);
   }
 }
 
