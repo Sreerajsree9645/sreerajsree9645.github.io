@@ -2,8 +2,8 @@ import { Card } from '../../components/ui/Card/Card';
 import { Reveal } from '../../components/ui/Reveal/Reveal';
 import { SectionHeader } from '../../components/ui/SectionHeader/SectionHeader';
 import type { AboutContent, Capability } from '../../types/portfolio';
-import { CapabilityIllustration } from './CapabilityIllustration';
 import styles from './About.module.css';
+import { CapabilityIllustration } from './CapabilityIllustration';
 
 interface AboutProps {
   content: AboutContent;
@@ -48,28 +48,7 @@ export function About({ content, capabilities }: AboutProps) {
                 <Card isInteractive={true} className={styles.capCard}>
                   <article className={styles.capInner}>
                     <CapabilityIllustration id={item.id} />
-
                     <h3 className={styles.capTitle}>{item.title}</h3>
-
-                    <dl className={styles.capList}>
-                      <div className={styles.capItem}>
-                        <dt className={styles.capLabel}>Problem</dt>
-                        <dd className={styles.capValue}>{item.problem}</dd>
-                      </div>
-                      <div className={styles.capItem}>
-                        <dt className={styles.capLabel}>What I do</dt>
-                        <dd className={styles.capValue}>{item.action}</dd>
-                      </div>
-                      <div className={styles.capItem}>
-                        <dt className={styles.capLabel}>Outcome</dt>
-                        <dd className={styles.capValue}>{item.impact}</dd>
-                      </div>
-                    </dl>
-
-                    <p className={styles.evidence}>
-                      <span className={styles.evidenceLabel}>Evidence</span>
-                      {item.evidence}
-                    </p>
                   </article>
                 </Card>
               </Reveal>
