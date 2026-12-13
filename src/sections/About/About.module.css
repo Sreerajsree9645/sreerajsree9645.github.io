@@ -13,7 +13,7 @@
 
 .paragraph {
   font-size: var(--text-base);
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--color-text-secondary);
 }
 
@@ -47,75 +47,96 @@
   color: var(--color-text);
 }
 
-.metricsGrid {
+.capabilitiesGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
-.metricCard {
-  padding: var(--space-5);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+.capCard {
+  position: relative;
+  overflow: hidden;
   border-top: 3px solid var(--color-accent-mid);
-  box-shadow: var(--shadow-sm);
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+  padding: var(--space-5);
 }
 
-.metricCard:hover {
+.capCard:hover {
+  box-shadow: var(--shadow-md);
   border-color: var(--color-accent-light);
-  transform: translateY(-2px);
 }
 
-.metricValue {
-  font-family: var(--font-heading);
-  font-size: var(--text-2xl);
-  font-weight: 700;
-  color: var(--color-accent);
-  margin-bottom: var(--space-1);
+.capInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: var(--space-3);
 }
 
-.metricLabel {
-  font-family: var(--font-heading);
-  font-size: var(--text-base);
+.capTitle {
+  font-size: var(--text-lg);
+}
+
+.capList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.capItem {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.capLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-accent);
 }
 
-.metricDetail {
+.capValue {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
 
-@media (min-width: 34rem) {
+.evidence {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.evidenceLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-accent);
+  margin-right: var(--space-2);
+}
+
+@media (min-width: 36rem) {
   .factRow {
     grid-template-columns: 8.5rem minmax(0, 1fr);
     gap: var(--space-4);
     align-items: baseline;
   }
 
-  .metricsGrid {
+  .capabilitiesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 64rem) {
   .grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: var(--space-12);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .metricCard {
-    transition: none;
-  }
-
-  .metricCard:hover {
-    transform: none;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: var(--space-10);
   }
 }

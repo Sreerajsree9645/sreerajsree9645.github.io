@@ -45,15 +45,10 @@ export function Hero({ profile }: HeroProps) {
 
       <div className={cn('container', styles.grid)}>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>
-            <span className={styles.eyebrowDot} aria-hidden="true" />
-            <span>{profile.role}</span>
-          </p>
-
           <h1 id="hero-heading" className={styles.heading}>
-            <span className={styles.greeting}>HEY! </span>
-            <span className={styles.nameStrong}>I’m {profile.name},</span>
-            <span className={styles.roleLine}>Full-Stack &amp; Cloud Engineer</span>
+            <span className={styles.greeting}>Hi,</span>
+            <span className={styles.nameStrong}>I’m {profile.name}</span>
+            <span className={styles.domainLine}>{profile.role}</span>
           </h1>
 
           <p className={styles.summary}>{profile.summary}</p>

@@ -12,7 +12,6 @@ import { SITE_META } from './content/site';
 import { ENGINEERING_PRACTICES, KEY_TECH_MARQUEE, SKILL_GROUPS } from './content/skills';
 import { useTheme } from './hooks/useTheme';
 import { About } from './sections/About/About';
-import { Capabilities } from './sections/Capabilities/Capabilities';
 import { Contact } from './sections/Contact/Contact';
 import { Education } from './sections/Education/Education';
 import { Experience } from './sections/Experience/Experience';
@@ -41,8 +40,7 @@ export function App() {
       <main id="main-content">
         <Hero profile={PROFILE} />
         <SkillMarquee items={KEY_TECH_MARQUEE} />
-        <About content={ABOUT_CONTENT} />
-        <Capabilities items={CAPABILITIES} />
+        <About content={ABOUT_CONTENT} capabilities={CAPABILITIES} />
         <Skills groups={SKILL_GROUPS} practices={ENGINEERING_PRACTICES} />
         <Work projects={PROJECTS} />
         <Experience items={EXPERIENCE} />

@@ -1,20 +1,23 @@
+import { Card } from '../../components/ui/Card/Card';
 import { Reveal } from '../../components/ui/Reveal/Reveal';
 import { SectionHeader } from '../../components/ui/SectionHeader/SectionHeader';
-import type { AboutContent } from '../../types/portfolio';
+import type { AboutContent, Capability } from '../../types/portfolio';
+import { CapabilityIllustration } from './CapabilityIllustration';
 import styles from './About.module.css';
 
 interface AboutProps {
   content: AboutContent;
+  capabilities: Capability[];
 }
 
-export function About({ content }: AboutProps) {
+export function About({ content, capabilities }: AboutProps) {
   return (
     <section id="about" className="section" aria-labelledby="about-heading">
       <div className="container">
         <Reveal>
           <SectionHeader
             kicker="About Me"
-            title="Engineering background and ownership"
+            title="Engineering background & what I build"
             headingId="about-heading"
           />
         </Reveal>
@@ -39,14 +42,36 @@ export function About({ content }: AboutProps) {
             </div>
           </Reveal>
 
-          <div className={styles.metricsGrid}>
-            {content.metrics.map((metric, index) => (
-              <Reveal key={metric.label} delayMs={index * 70}>
-                <article className={styles.metricCard}>
-                  <p className={styles.metricValue}>{metric.value}</p>
-                  <h3 className={styles.metricLabel}>{metric.label}</h3>
-                  <p className={styles.metricDetail}>{metric.detail}</p>
-                </article>
+          <div className={styles.capabilitiesGrid}>
+            {capabilities.map((item, index) => (
+              <Reveal key={item.id} delayMs={index * 70}>
+                <Card isInteractive={true} className={styles.capCard}>
+                  <article className={styles.capInner}>
+                    <CapabilityIllustration id={item.id} />
+
+                    <h3 className={styles.capTitle}>{item.title}</h3>
+
+                    <dl className={styles.capList}>
+                      <div className={styles.capItem}>
+                        <dt className={styles.capLabel}>Problem</dt>
+                        <dd className={styles.capValue}>{item.problem}</dd>
+                      </div>
+                      <div className={styles.capItem}>
+                        <dt className={styles.capLabel}>What I do</dt>
+                        <dd className={styles.capValue}>{item.action}</dd>
+                      </div>
+                      <div className={styles.capItem}>
+                        <dt className={styles.capLabel}>Outcome</dt>
+                        <dd className={styles.capValue}>{item.impact}</dd>
+                      </div>
+                    </dl>
+
+                    <p className={styles.evidence}>
+                      <span className={styles.evidenceLabel}>Evidence</span>
+                      {item.evidence}
+                    </p>
+                  </article>
+                </Card>
               </Reveal>
             ))}
           </div>

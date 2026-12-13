@@ -136,13 +136,6 @@ export function CapabilityIllustration({ id }: CapabilityIllustrationProps) {
             className={styles.surface}
             strokeWidth="1.5"
           />
-          <path
-            d="M196 32L204 42L218 24"
-            className={styles.strokeDeep}
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
           <rect x="190" y="18" width="34" height="34" rx="17" className={styles.blueSoft} />
           <path
             d="M199 35L205 41L216 29"

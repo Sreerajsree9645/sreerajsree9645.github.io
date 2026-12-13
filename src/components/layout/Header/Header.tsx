@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState, type FocusEvent } from 'react';
 import { LuArrowRight, LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu';
+import { useScrollStop } from '../../../hooks/useScrollStop';
 import type { NavItem } from '../../../types/portfolio';
 import { cn } from '../../../utils/cn';
 import styles from './Header.module.css';
@@ -14,6 +15,11 @@ interface HeaderProps {
 
 export function Header({ name, initials, navItems, theme, onToggleTheme }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  const isScrolling = useScrollStop(320, isMenuOpen || isFocused);
+  const isHidden = isScrolling && !isMenuOpen && !isFocused;
 
   const primaryLinks = navItems.filter((item) => item.id !== 'contact');
   const contactItem = navItems.find((item) => item.id === 'contact');
@@ -22,11 +28,25 @@ export function Header({ name, initials, navItems, theme, onToggleTheme }: Heade
     setIsMenuOpen(false);
   };
 
+  const handleBlur = (event: FocusEvent<HTMLElement>) => {
+    const nextTarget = event.relatedTarget as Node | null;
+    if (!headerRef.current?.contains(nextTarget)) {
+      setIsFocused(false);
+    }
+  };
+
   return (
-    <header className={styles.headerOuter}>
+    <header
+      ref={headerRef}
+      className={cn(styles.headerOuter, isHidden && styles.headerHidden)}
+      onFocus={() => {
+        setIsFocused(true);
+      }}
+      onBlur={handleBlur}
+    >
       <div className={styles.glassBar}>
         <div className={styles.inner}>
-          <a href="#top" className={styles.brand}>
+          <a href="#top" className={styles.brand} tabIndex={isHidden ? -1 : 0}>
             <span className={styles.brandMark} aria-hidden="true">
               {initials}
             </span>
@@ -37,7 +57,7 @@ export function Header({ name, initials, navItems, theme, onToggleTheme }: Heade
             <ul className={styles.navList}>
               {primaryLinks.map((item) => (
                 <li key={item.id}>
-                  <a href={item.href} className={styles.navLink}>
+                  <a href={item.href} className={styles.navLink} tabIndex={isHidden ? -1 : 0}>
                     {item.label}
                   </a>
                 </li>
@@ -47,7 +67,7 @@ export function Header({ name, initials, navItems, theme, onToggleTheme }: Heade
 
           <div className={styles.controls}>
             {contactItem ? (
-              <a href={contactItem.href} className={styles.contactCta}>
+              <a href={contactItem.href} className={styles.contactCta} tabIndex={isHidden ? -1 : 0}>
                 <span>{contactItem.label}</span>
                 <LuArrowRight aria-hidden={true} />
               </a>
@@ -59,6 +79,7 @@ export function Header({ name, initials, navItems, theme, onToggleTheme }: Heade
               onClick={onToggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              tabIndex={isHidden ? -1 : 0}
             >
               <LuSun className={cn(styles.themeIcon, styles.sunIcon)} aria-hidden={true} />
               <LuMoon className={cn(styles.themeIcon, styles.moonIcon)} aria-hidden={true} />
@@ -73,6 +94,7 @@ export function Header({ name, initials, navItems, theme, onToggleTheme }: Heade
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              tabIndex={isHidden ? -1 : 0}
             >
               {isMenuOpen ? (
                 <LuX className={styles.themeIcon} aria-hidden={true} />

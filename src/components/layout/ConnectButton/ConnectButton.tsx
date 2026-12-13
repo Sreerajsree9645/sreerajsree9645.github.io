@@ -71,10 +71,10 @@ export function ConnectButton({ contacts }: ConnectButtonProps) {
             role="region"
             aria-label="Contact channels"
             className={styles.popover}
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 16, scaleY: 0.86 }}
+            animate={{ opacity: 1, y: 0, scaleY: 1 }}
+            exit={{ opacity: 0, y: 16, scaleY: 0.86 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             {contacts.map((contact) => {
               const Icon = getContactIcon(contact.id);

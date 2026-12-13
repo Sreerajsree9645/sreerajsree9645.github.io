@@ -5,6 +5,14 @@
   padding-top: var(--space-3);
   padding-inline: var(--container-gutter);
   pointer-events: none;
+  transition:
+    opacity 460ms var(--ease-out),
+    transform 460ms var(--ease-out);
+}
+
+.headerHidden {
+  opacity: 0;
+  transform: translateY(-130%);
 }
 
 .glassBar {
@@ -21,6 +29,11 @@
   transition:
     background-color var(--duration-normal) var(--ease-out),
     border-color var(--duration-normal) var(--ease-out);
+}
+
+.headerHidden .glassBar,
+.headerHidden .mobileNav {
+  pointer-events: none;
 }
 
 .inner {
@@ -215,11 +228,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .headerOuter,
   .glassBar,
   .navLink,
   .iconButton,
   .contactCta {
     transition: none;
+  }
+
+  .headerHidden {
+    transform: none;
   }
 
   .contactCta:hover {
