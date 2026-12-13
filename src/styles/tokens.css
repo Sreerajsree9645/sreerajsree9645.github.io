@@ -46,6 +46,7 @@
   --color-hero-wash: rgba(194, 196, 255, 0.36);
   --color-hero-orb: rgba(194, 196, 255, 0.52);
   --color-hero-line: rgba(124, 142, 255, 0.26);
+  --color-hero-grid-dot: rgba(85, 109, 255, 0.2);
 
   /* Borders & Hairlines */
   --color-border: #e1e5f2;
@@ -164,6 +165,7 @@
   --color-hero-wash: rgba(85, 109, 255, 0.16);
   --color-hero-orb: rgba(85, 109, 255, 0.22);
   --color-hero-line: rgba(168, 175, 255, 0.18);
+  --color-hero-grid-dot: rgba(168, 175, 255, 0.22);
 
   --color-border: #232b45;
   --color-border-strong: #354168;
@@ -213,6 +215,7 @@
     --color-hero-wash: rgba(85, 109, 255, 0.16);
     --color-hero-orb: rgba(85, 109, 255, 0.22);
     --color-hero-line: rgba(168, 175, 255, 0.18);
+    --color-hero-grid-dot: rgba(168, 175, 255, 0.22);
 
     --color-border: #232b45;
     --color-border-strong: #354168;

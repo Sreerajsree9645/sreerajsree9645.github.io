@@ -23,25 +23,48 @@
   z-index: 0;
 }
 
-.radialWash {
+.codeGrid {
   position: absolute;
-  top: -10%;
-  left: 18%;
-  width: min(56rem, 95vw);
-  height: min(56rem, 95vw);
-  border-radius: var(--radius-full);
-  background: radial-gradient(circle, var(--color-hero-wash) 0%, transparent 68%);
+  inset: 0;
+  background-image: radial-gradient(var(--color-hero-grid-dot) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(
+    circle at 68% 45%,
+    #000 10%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 85%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at 68% 45%,
+    #000 10%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 85%
+  );
 }
 
-.orbitSvg {
+.radialWash {
+  position: absolute;
+  top: 4%;
+  right: 4%;
+  width: min(48rem, 92vw);
+  height: min(48rem, 92vw);
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, var(--color-hero-wash) 0%, transparent 66%);
+}
+
+.codeTokens {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.orbitLine {
+.codeGlyph {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  fill: none;
   stroke: var(--color-hero-line);
+  stroke-width: 1.2;
 }
 
 .grid {
@@ -150,81 +173,47 @@
   margin-inline: auto;
 }
 
-.circleOrb {
+.ringGlow {
   position: absolute;
-  inset: 4%;
+  inset: 8%;
   border-radius: var(--radius-full);
   background: radial-gradient(
-    circle at 38% 32%,
-    var(--color-accent-tint) 0%,
-    var(--color-hero-orb) 68%,
-    rgba(194, 196, 255, 0.14) 100%
+    circle,
+    var(--color-accent-subtle) 0%,
+    var(--color-hero-orb) 56%,
+    transparent 76%
   );
   z-index: 0;
 }
 
-.accentSquareTop {
+.ringSvg {
   position: absolute;
-  top: 12%;
-  left: 9%;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: var(--radius-md);
-  background-color: var(--blue-500);
-  transform: rotate(-16deg);
-  box-shadow: var(--shadow-md);
-  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
-.accentSquareRight {
-  position: absolute;
-  top: 38%;
-  right: 4%;
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--blue-300);
-  transform: rotate(22deg);
-  z-index: 2;
+.bracketStroke {
+  stroke: var(--blue-400);
 }
 
-.accentDotLeft {
-  position: absolute;
-  bottom: 18%;
-  left: 7%;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: var(--radius-full);
-  background-color: var(--blue-400);
-  z-index: 2;
+.bracketInner {
+  stroke: var(--blue-300);
 }
 
-.accentDotTop {
-  position: absolute;
-  top: 19%;
-  right: 15%;
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: var(--radius-full);
-  background-color: var(--blue-500);
-  z-index: 2;
+:global([data-theme='dark']) .bracketStroke {
+  stroke: var(--blue-200);
 }
 
-.accentDotBottom {
-  position: absolute;
-  bottom: 22%;
-  right: 9%;
-  width: 0.95rem;
-  height: 0.95rem;
-  border-radius: var(--radius-full);
-  background-color: var(--blue-400);
-  z-index: 2;
+:global([data-theme='dark']) .bracketInner {
+  stroke: var(--blue-300);
 }
 
 .cutoutWrap {
   position: relative;
-  z-index: 1;
-  width: 84%;
+  z-index: 2;
+  width: 78%;
   aspect-ratio: 1;
   border-radius: var(--radius-full);
   overflow: hidden;
@@ -238,15 +227,14 @@
   height: 96%;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 14px 28px rgba(0, 74, 255, 0.14));
+  filter: drop-shadow(0 16px 32px rgba(0, 74, 255, 0.2));
 }
 
 .portraitFallback {
   position: relative;
-  z-index: 1;
-  width: min(100%, 20rem);
+  z-index: 2;
+  width: min(100%, 19rem);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-glass-border);
   background-color: var(--color-surface);
   padding: var(--space-2);
   box-shadow: var(--shadow-md);

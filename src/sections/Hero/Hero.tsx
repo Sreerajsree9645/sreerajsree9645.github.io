@@ -20,28 +20,21 @@ export function Hero({ profile, marqueeItems }: HeroProps) {
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-heading">
       <div className={styles.backdrop} aria-hidden="true">
+        <div className={styles.codeGrid} />
         <div className={styles.radialWash} />
-        <svg
-          className={styles.orbitSvg}
-          viewBox="0 0 1200 720"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <path
-            d="M-60 580 C 260 640, 560 380, 840 90"
-            className={styles.orbitLine}
-            strokeWidth="1.2"
-          />
-          <path
-            d="M-40 660 C 340 690, 680 450, 980 50"
-            className={styles.orbitLine}
-            strokeWidth="1"
-          />
-          <path
-            d="M520 140 C 780 30, 1020 140, 1240 320"
-            className={styles.orbitLine}
-            strokeWidth="1.2"
-          />
+        <svg className={styles.codeTokens} viewBox="0 0 1440 820" fill="none">
+          <text x="540" y="96" fontSize="28" className={styles.codeGlyph}>
+            {'{ }'}
+          </text>
+          <text x="760" y="140" fontSize="26" className={styles.codeGlyph}>
+            {'</>'}
+          </text>
+          <text x="640" y="730" fontSize="28" className={styles.codeGlyph}>
+            {'() =>'}
+          </text>
+          <text x="1290" y="110" fontSize="24" className={styles.codeGlyph}>
+            {'// api'}
+          </text>
         </svg>
       </div>
 
@@ -95,12 +88,72 @@ export function Hero({ profile, marqueeItems }: HeroProps) {
           </div>
 
           <div className={styles.visualStage}>
-            <div className={styles.circleOrb} aria-hidden="true" />
-            <span className={styles.accentSquareTop} aria-hidden="true" />
-            <span className={styles.accentSquareRight} aria-hidden="true" />
-            <span className={styles.accentDotLeft} aria-hidden="true" />
-            <span className={styles.accentDotTop} aria-hidden="true" />
-            <span className={styles.accentDotBottom} aria-hidden="true" />
+            <div className={styles.ringGlow} aria-hidden="true" />
+
+            <svg className={styles.ringSvg} viewBox="0 0 440 440" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient
+                  id="heroRingGradient"
+                  x1="60"
+                  y1="40"
+                  x2="380"
+                  y2="400"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="var(--blue-500)" />
+                  <stop offset="55%" stopColor="var(--blue-400)" />
+                  <stop offset="100%" stopColor="var(--blue-200)" />
+                </linearGradient>
+              </defs>
+
+              {/* Main coding-ring halo behind portrait */}
+              <circle cx="220" cy="226" r="156" stroke="url(#heroRingGradient)" strokeWidth="18" />
+
+              {/* Subtle inner dashed tech ring */}
+              <circle
+                cx="220"
+                cy="226"
+                r="134"
+                stroke="var(--blue-300)"
+                strokeWidth="1.2"
+                strokeDasharray="6 8"
+                opacity="0.55"
+              />
+
+              {/* Outlined '<' angle bracket upper-left */}
+              <path
+                d="M78 88L24 114L78 140"
+                className={styles.bracketStroke}
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M84 98L42 114L84 130"
+                className={styles.bracketInner}
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                opacity="0.65"
+              />
+
+              {/* Outlined '>' angle bracket lower-right */}
+              <path
+                d="M362 300L416 326L362 352"
+                className={styles.bracketStroke}
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M356 310L398 326L356 342"
+                className={styles.bracketInner}
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                opacity="0.65"
+              />
+            </svg>
 
             {profile.portraitSrc ? (
               <figure className={styles.cutoutWrap}>
