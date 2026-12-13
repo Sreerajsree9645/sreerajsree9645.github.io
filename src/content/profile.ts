@@ -8,7 +8,7 @@ export const PROFILE: Profile = {
   location: 'Palakkad, Kerala, India',
   headline: 'Software Engineer building full-stack web, mobile, and cloud systems.',
   summary:
-    'I build production React and React Native interfaces alongside TypeScript/Node.js APIs, multi-tenant PostgreSQL backends, and AWS infrastructure—focused on reliability, clean data flows, and measurable outcomes.',
+    'I build and deliver production-grade web and mobile applications, scalable backend systems, secure multi-tenant architectures, and cloud-based solutions. Experienced in system design, performance optimization, and end-to-end product development, with a focus on building reliable, maintainable, and scalable solutions that deliver measurable business outcomes.',
   // Swap this path for a Google Drive sharing URL whenever you host your resume externally.
   resumeUrl: './resume.pdf',
   resumeFileName: 'Sreeraj_T_Resume.pdf',

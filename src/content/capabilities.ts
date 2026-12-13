@@ -3,7 +3,7 @@ import type { Capability } from '../types/portfolio';
 export const CAPABILITIES: Capability[] = [
   {
     id: 'frontend-mobile',
-    title: 'Web Portals & Cross-Platform Mobile Apps',
+    title: 'Cross-Platform Mobile Apps & Web Applications',
     problem:
       'Operations teams and end users need responsive web portals and mobile apps that handle complex forms, offline states, and live updates cleanly.',
     action:
