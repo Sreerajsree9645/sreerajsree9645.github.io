@@ -20,22 +20,7 @@ export function Hero({ profile, marqueeItems }: HeroProps) {
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-heading">
       <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.codeGrid} />
         <div className={styles.radialWash} />
-        <svg className={styles.codeTokens} viewBox="0 0 1440 820" fill="none">
-          <text x="540" y="96" fontSize="28" className={styles.codeGlyph}>
-            {'{ }'}
-          </text>
-          <text x="760" y="140" fontSize="26" className={styles.codeGlyph}>
-            {'</>'}
-          </text>
-          <text x="640" y="730" fontSize="28" className={styles.codeGlyph}>
-            {'() =>'}
-          </text>
-          <text x="1290" y="110" fontSize="24" className={styles.codeGlyph}>
-            {'// api'}
-          </text>
-        </svg>
       </div>
 
       <div className={styles.heroInner}>
@@ -90,7 +75,12 @@ export function Hero({ profile, marqueeItems }: HeroProps) {
           <div className={styles.visualStage}>
             <div className={styles.ringGlow} aria-hidden="true" />
 
-            <svg className={styles.ringSvg} viewBox="0 0 440 440" fill="none" aria-hidden="true">
+            <svg
+              className={styles.ringSvg}
+              viewBox="-24 -16 488 472"
+              fill="none"
+              aria-hidden="true"
+            >
               <defs>
                 <linearGradient
                   id="heroRingGradient"
@@ -120,33 +110,45 @@ export function Hero({ profile, marqueeItems }: HeroProps) {
                 opacity="0.55"
               />
 
-              {/* Outlined '<' angle bracket upper-left */}
+              {/* Outlined '</' token upper-left */}
               <path
-                d="M78 88L24 114L78 140"
+                d="M44 74L-4 98L44 122"
                 className={styles.bracketStroke}
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
-                d="M84 98L42 114L84 130"
+                d="M50 84L12 98L50 112"
                 className={styles.bracketInner}
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 opacity="0.65"
               />
-
-              {/* Outlined '>' angle bracket lower-right */}
               <path
-                d="M362 300L416 326L362 352"
+                d="M62 124L78 72"
+                className={styles.bracketStroke}
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+
+              {/* Outlined '/>' token lower-right */}
+              <path
+                d="M362 378L378 326"
+                className={styles.bracketStroke}
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <path
+                d="M394 328L442 352L394 376"
                 className={styles.bracketStroke}
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
-                d="M356 310L398 326L356 342"
+                d="M388 338L426 352L388 366"
                 className={styles.bracketInner}
                 strokeWidth="1.5"
                 strokeLinecap="round"
