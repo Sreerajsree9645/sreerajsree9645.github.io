@@ -1,0 +1,56 @@
+import type { Profile } from '../types/portfolio';
+
+export const PROFILE: Profile = {
+  name: 'Sreeraj T',
+  initials: 'ST',
+  role: 'Software Engineer · Frontend, Backend Systems & Cloud',
+  location: 'Palakkad, Kerala, India',
+  headline: 'Software Engineer building full-stack web, mobile, and cloud systems.',
+  summary:
+    'I build production React and React Native interfaces alongside TypeScript/Node.js APIs, multi-tenant PostgreSQL backends, and AWS infrastructure—focused on reliability, clean data flows, and measurable outcomes.',
+  // Swap this path for a Google Drive sharing URL whenever you host your resume externally.
+  resumeUrl: './resume.pdf',
+  resumeFileName: 'Sreeraj_T_Resume.pdf',
+  isResumeExternal: false,
+  portraitAlt: 'Portrait placeholder template for Sreeraj T',
+  contactInvitation:
+    'I am open to full-time software engineering roles and select freelance builds covering web/mobile frontends, backend APIs, and cloud deployments.',
+  availabilityNote: 'Based in Palakkad, Kerala, India · Available for remote and hybrid teams',
+  contacts: [
+    {
+      id: 'email',
+      label: 'Email',
+      value: 'sreerajsree9656@gmail.com',
+      href: 'mailto:sreerajsree9656@gmail.com',
+      isExternal: false,
+    },
+    {
+      id: 'phone',
+      label: 'Phone',
+      value: '+91 9645774710',
+      href: 'tel:+919645774710',
+      isExternal: false,
+    },
+    {
+      id: 'whatsapp',
+      label: 'WhatsApp',
+      value: '+91 9645774710',
+      href: 'https://wa.me/919645774710',
+      isExternal: true,
+    },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      value: 'linkedin.com/in/sreerajsree9656',
+      href: 'https://www.linkedin.com/in/sreerajsree9656',
+      isExternal: true,
+    },
+    {
+      id: 'github',
+      label: 'GitHub',
+      value: 'github.com/sreerajsree9645',
+      href: 'https://github.com/sreerajsree9645',
+      isExternal: true,
+    },
+  ],
+};
