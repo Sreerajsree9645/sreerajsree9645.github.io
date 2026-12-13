@@ -2,6 +2,7 @@ import { LuArrowDown, LuDownload } from 'react-icons/lu';
 import { Button } from '../../components/ui/Button/Button';
 import type { Profile } from '../../types/portfolio';
 import { cn } from '../../utils/cn';
+import { getContactIcon } from '../../utils/contactIcons';
 import styles from './Hero.module.css';
 import { PortraitTemplate } from './PortraitTemplate';
 
@@ -9,16 +10,52 @@ interface HeroProps {
   profile: Profile;
 }
 
+const HERO_SOCIAL_IDS = new Set(['linkedin', 'github', 'email']);
+
 export function Hero({ profile }: HeroProps) {
+  const heroLinks = profile.contacts.filter((contact) => HERO_SOCIAL_IDS.has(contact.id));
+
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-heading">
+      <div className={styles.backdrop} aria-hidden="true">
+        <div className={styles.radialWash} />
+        <svg
+          className={styles.orbitSvg}
+          viewBox="0 0 1200 600"
+          preserveAspectRatio="none"
+          fill="none"
+        >
+          <path
+            d="M-60 480 C 260 540, 560 320, 820 80"
+            className={styles.orbitLine}
+            strokeWidth="1.2"
+          />
+          <path
+            d="M-40 560 C 340 590, 680 390, 980 40"
+            className={styles.orbitLine}
+            strokeWidth="1"
+          />
+          <path
+            d="M520 120 C 780 20, 1020 120, 1240 280"
+            className={styles.orbitLine}
+            strokeWidth="1.2"
+          />
+        </svg>
+      </div>
+
       <div className={cn('container', styles.grid)}>
         <div className={styles.content}>
-          <p className={styles.role}>{profile.role}</p>
-          <h1 id="hero-heading" className={styles.name}>
-            {profile.name}
+          <p className={styles.eyebrow}>
+            <span className={styles.eyebrowDot} aria-hidden="true" />
+            <span>{profile.role}</span>
+          </p>
+
+          <h1 id="hero-heading" className={styles.heading}>
+            <span className={styles.greeting}>HEY! </span>
+            <span className={styles.nameStrong}>I’m {profile.name},</span>
+            <span className={styles.roleLine}>Full-Stack &amp; Cloud Engineer</span>
           </h1>
-          <p className={styles.headline}>{profile.headline}</p>
+
           <p className={styles.summary}>{profile.summary}</p>
 
           <div className={styles.actions}>
@@ -38,26 +75,55 @@ export function Hero({ profile }: HeroProps) {
             </Button>
           </div>
 
+          <ul className={styles.socialRow} aria-label="Quick profile links">
+            {heroLinks.map((contact) => {
+              const Icon = getContactIcon(contact.id);
+              return (
+                <li key={contact.id}>
+                  <a
+                    href={contact.href}
+                    className={styles.socialCircle}
+                    aria-label={`${contact.label}: ${contact.value}`}
+                    title={`${contact.label}: ${contact.value}`}
+                    target={contact.isExternal ? '_blank' : undefined}
+                    rel={contact.isExternal ? 'noopener noreferrer' : undefined}
+                  >
+                    <Icon className={styles.socialIcon} aria-hidden={true} />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
           <div className={styles.meta}>
             <span>{profile.location}</span>
             <span>3+ years in production software engineering</span>
           </div>
         </div>
 
-        <figure className={styles.portraitFrame}>
-          {profile.portraitSrc ? (
-            <img
-              src={profile.portraitSrc}
-              alt={profile.portraitAlt}
-              width={320}
-              height={360}
-              className={styles.portraitImage}
-              fetchPriority="high"
-            />
-          ) : (
-            <PortraitTemplate initials={profile.initials} label={profile.portraitAlt} />
-          )}
-        </figure>
+        <div className={styles.visualStage}>
+          <div className={styles.circleOrb} aria-hidden="true" />
+          <span className={styles.accentSquareTop} aria-hidden="true" />
+          <span className={styles.accentSquareRight} aria-hidden="true" />
+          <span className={styles.accentDotLeft} aria-hidden="true" />
+          <span className={styles.accentDotTop} aria-hidden="true" />
+          <span className={styles.accentDotBottom} aria-hidden="true" />
+
+          <figure className={styles.portraitFrame}>
+            {profile.portraitSrc ? (
+              <img
+                src={profile.portraitSrc}
+                alt={profile.portraitAlt}
+                width={320}
+                height={360}
+                className={styles.portraitImage}
+                fetchPriority="high"
+              />
+            ) : (
+              <PortraitTemplate initials={profile.initials} label={profile.portraitAlt} />
+            )}
+          </figure>
+        </div>
       </div>
     </section>
   );

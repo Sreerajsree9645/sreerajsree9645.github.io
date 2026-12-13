@@ -7,14 +7,28 @@
 .projectCard {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent-mid);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .projectCard:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--color-accent-light);
+  border-left-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
 }
 
 .topRow {
@@ -36,6 +50,9 @@
   font-size: var(--text-xs);
   color: var(--color-accent);
   font-weight: 600;
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-subtle);
 }
 
 .title {
@@ -99,18 +116,22 @@
   align-items: center;
   gap: var(--space-2);
   min-height: var(--touch-target);
-  padding-inline: var(--space-3);
-  margin-left: calc(var(--space-3) * -1);
-  border-radius: var(--radius-md);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface-subtle);
   font-family: var(--font-heading);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-accent);
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .toggleButton:hover {
   background-color: var(--color-accent-subtle);
+  border-color: var(--color-accent-light);
 }
 
 .chevron {
@@ -172,10 +193,22 @@
   background-color: var(--color-accent);
 }
 
+@media (min-width: 52rem) {
+  .layoutGrid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(13rem, 0.75fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .projectCard,
   .toggleButton,
   .chevron {
     transition: none;
+  }
+
+  .projectCard:hover {
+    transform: none;
   }
 }

@@ -17,18 +17,20 @@ export function Education({ items }: EducationProps) {
             title="Education"
             headingId="education-heading"
           />
+        </Reveal>
 
-          <div className={styles.grid}>
-            {items.map((item) => (
-              <article key={item.id} className={styles.item}>
+        <div className={styles.grid}>
+          {items.map((item, index) => (
+            <Reveal key={item.id} delayMs={index * 80}>
+              <article className={styles.item}>
                 <p className={styles.period}>{item.period}</p>
                 <h3 className={styles.degree}>{item.degree}</h3>
                 <p className={styles.institution}>{item.institution}</p>
                 {item.status ? <p className={styles.status}>{item.status}</p> : null}
               </article>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

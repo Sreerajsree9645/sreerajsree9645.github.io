@@ -19,13 +19,15 @@ export function Work({ projects }: WorkProps) {
             lead="Context, engineering ownership, technology choices, and verified outcomes."
             headingId="work-heading"
           />
-
-          <div className={styles.list}>
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
         </Reveal>
+
+        <div className={styles.list}>
+          {projects.map((project, index) => (
+            <Reveal key={project.id} delayMs={index * 75}>
+              <ProjectCard project={project} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

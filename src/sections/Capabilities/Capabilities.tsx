@@ -3,6 +3,7 @@ import { Reveal } from '../../components/ui/Reveal/Reveal';
 import { SectionHeader } from '../../components/ui/SectionHeader/SectionHeader';
 import type { Capability } from '../../types/portfolio';
 import styles from './Capabilities.module.css';
+import { CapabilityIllustration } from './CapabilityIllustration';
 
 interface CapabilitiesProps {
   items: Capability[];
@@ -14,16 +15,20 @@ export function Capabilities({ items }: CapabilitiesProps) {
       <div className="container">
         <Reveal>
           <SectionHeader
-            kicker="Capabilities"
+            kicker="About & Capabilities"
             title="What I can build"
             lead="Production engineering across frontend portals, backend services, cloud infrastructure, and AI workflows."
             headingId="capabilities-heading"
           />
+        </Reveal>
 
-          <div className={styles.grid}>
-            {items.map((item) => (
-              <Card key={item.id} isInteractive={true}>
+        <div className={styles.grid}>
+          {items.map((item, index) => (
+            <Reveal key={item.id} delayMs={index * 80}>
+              <Card isInteractive={true} className={styles.card}>
                 <article className={styles.cardInner}>
+                  <CapabilityIllustration id={item.id} />
+
                   <h3 className={styles.title}>{item.title}</h3>
 
                   <dl className={styles.list}>
@@ -47,9 +52,9 @@ export function Capabilities({ items }: CapabilitiesProps) {
                   </p>
                 </article>
               </Card>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

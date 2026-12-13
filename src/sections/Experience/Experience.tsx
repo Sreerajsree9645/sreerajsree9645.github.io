@@ -19,14 +19,16 @@ export function Experience({ items }: ExperienceProps) {
             lead="Roles spanning software engineering, Linux infrastructure, and technical support."
             headingId="experience-heading"
           />
+        </Reveal>
 
-          <ol className={styles.timeline}>
-            {items.map((item, index) => (
-              <li key={item.id} className={styles.entry}>
-                <span
-                  className={cn(styles.marker, index === 0 && styles.markerCurrent)}
-                  aria-hidden="true"
-                />
+        <ol className={styles.timeline}>
+          {items.map((item, index) => (
+            <li key={item.id} className={styles.entry}>
+              <span
+                className={cn(styles.marker, index === 0 && styles.markerCurrent)}
+                aria-hidden="true"
+              />
+              <Reveal delayMs={index * 75}>
                 <div className={styles.header}>
                   <div className={styles.titleLine}>
                     <h3 className={styles.role}>{item.role}</h3>
@@ -44,10 +46,10 @@ export function Experience({ items }: ExperienceProps) {
                     </li>
                   ))}
                 </ul>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

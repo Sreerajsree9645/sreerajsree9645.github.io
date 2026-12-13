@@ -4,6 +4,7 @@ import { LuArrowUpRight, LuChevronDown } from 'react-icons/lu';
 import { Tag } from '../../components/ui/Tag/Tag';
 import type { Project } from '../../types/portfolio';
 import { cn } from '../../utils/cn';
+import { ProjectIllustration } from './ProjectIllustration';
 import styles from './Work.module.css';
 
 interface ProjectCardProps {
@@ -16,27 +17,33 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <article className={styles.projectCard}>
-      <div className={styles.topRow}>
-        <span className={styles.context}>{project.context}</span>
-        <span className={styles.period}>{project.period}</span>
+      <div className={styles.layoutGrid}>
+        <div>
+          <div className={styles.topRow}>
+            <span className={styles.context}>{project.context}</span>
+            <span className={styles.period}>{project.period}</span>
+          </div>
+
+          <h3 className={styles.title}>{project.title}</h3>
+          <p className={styles.role}>{project.role}</p>
+          <p className={styles.summary}>{project.summary}</p>
+
+          <p className={styles.outcome}>
+            <span className={styles.outcomeLabel}>Result</span>
+            {project.outcome}
+          </p>
+
+          <ul className={styles.stack} aria-label={`${project.title} technology stack`}>
+            {project.stack.map((tech) => (
+              <li key={tech}>
+                <Tag label={tech} />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <ProjectIllustration id={project.id} />
       </div>
-
-      <h3 className={styles.title}>{project.title}</h3>
-      <p className={styles.role}>{project.role}</p>
-      <p className={styles.summary}>{project.summary}</p>
-
-      <p className={styles.outcome}>
-        <span className={styles.outcomeLabel}>Result</span>
-        {project.outcome}
-      </p>
-
-      <ul className={styles.stack} aria-label={`${project.title} technology stack`}>
-        {project.stack.map((tech) => (
-          <li key={tech}>
-            <Tag label={tech} />
-          </li>
-        ))}
-      </ul>
 
       <div className={styles.footerRow}>
         <button

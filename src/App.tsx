@@ -15,6 +15,7 @@ import { Contact } from './sections/Contact/Contact';
 import { Education } from './sections/Education/Education';
 import { Experience } from './sections/Experience/Experience';
 import { Hero } from './sections/Hero/Hero';
+import { SkillMarquee } from './sections/SkillMarquee/SkillMarquee';
 import { Skills } from './sections/Skills/Skills';
 import { Work } from './sections/Work/Work';
 
@@ -37,6 +38,7 @@ export function App() {
 
       <main id="main-content">
         <Hero profile={PROFILE} />
+        <SkillMarquee groups={SKILL_GROUPS} />
         <Capabilities items={CAPABILITIES} />
         <Skills groups={SKILL_GROUPS} practices={ENGINEERING_PRACTICES} />
         <Work projects={PROJECTS} />

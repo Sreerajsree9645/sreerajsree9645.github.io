@@ -1,8 +1,9 @@
+import type { CSSProperties } from 'react';
 import { Reveal } from '../../components/ui/Reveal/Reveal';
 import { SectionHeader } from '../../components/ui/SectionHeader/SectionHeader';
 import { Tag } from '../../components/ui/Tag/Tag';
 import type { SkillGroup } from '../../types/portfolio';
-import { getSkillIcon } from '../../utils/skillIcons';
+import { getSkillVisual } from '../../utils/skillIcons';
 import styles from './Skills.module.css';
 
 interface SkillsProps {
@@ -21,25 +22,35 @@ export function Skills({ groups, practices }: SkillsProps) {
             lead="Technologies used in production applications, infrastructure, and automated testing."
             headingId="skills-heading"
           />
+        </Reveal>
 
-          <div className={styles.groups}>
-            {groups.map((group) => (
-              <div key={group.id} className={styles.row}>
+        <div className={styles.groups}>
+          {groups.map((group, index) => (
+            <Reveal key={group.id} delayMs={index * 60}>
+              <div className={styles.row}>
                 <h3 className={styles.groupTitle}>{group.title}</h3>
                 <ul className={styles.items}>
                   {group.items.map((skill) => {
-                    const Icon = getSkillIcon(skill.iconKey);
+                    const { Icon, lightColor, darkColor } = getSkillVisual(skill.iconKey);
+                    const iconStyle = {
+                      '--icon-light': lightColor,
+                      '--icon-dark': darkColor,
+                    } as CSSProperties;
                     return (
                       <li key={skill.name} className={styles.skillChip}>
-                        <Icon className={styles.icon} aria-hidden={true} />
+                        <span style={iconStyle} aria-hidden="true">
+                          <Icon className={styles.icon} aria-hidden={true} />
+                        </span>
                         <span>{skill.name}</span>
                       </li>
                     );
                   })}
                 </ul>
               </div>
-            ))}
+            </Reveal>
+          ))}
 
+          <Reveal delayMs={groups.length * 60}>
             <div className={styles.row}>
               <h3 className={styles.groupTitle}>Engineering Practices</h3>
               <ul className={styles.items}>
@@ -50,8 +61,8 @@ export function Skills({ groups, practices }: SkillsProps) {
                 ))}
               </ul>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

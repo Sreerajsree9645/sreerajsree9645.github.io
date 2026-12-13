@@ -15,18 +15,22 @@ export function Contact({ profile }: ContactProps) {
       <div className="container">
         <Reveal>
           <SectionHeader kicker="Get in Touch" title="Contact" headingId="contact-heading" />
+        </Reveal>
 
-          <div className={styles.grid}>
+        <div className={styles.grid}>
+          <Reveal>
             <div>
               <p className={styles.invitation}>{profile.contactInvitation}</p>
               <p className={styles.availability}>{profile.availabilityNote}</p>
             </div>
+          </Reveal>
 
-            <ul className={styles.channelList}>
-              {profile.contacts.map((contact) => {
-                const Icon = getContactIcon(contact.id);
-                return (
-                  <li key={contact.id} className={styles.channelRow}>
+          <ul className={styles.channelList}>
+            {profile.contacts.map((contact, index) => {
+              const Icon = getContactIcon(contact.id);
+              return (
+                <li key={contact.id} className={styles.channelRow}>
+                  <Reveal delayMs={index * 55}>
                     <a
                       href={contact.href}
                       className={styles.channelLink}
@@ -42,12 +46,12 @@ export function Contact({ profile }: ContactProps) {
                       </span>
                       <LuArrowUpRight className={styles.arrow} aria-hidden={true} />
                     </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </Reveal>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );
