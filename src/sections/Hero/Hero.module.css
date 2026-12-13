@@ -60,13 +60,13 @@
 
 .heading {
   font-size: var(--text-hero);
-  line-height: 1.06;
+  line-height: var(--leading-tight);
   margin-bottom: var(--space-5);
 }
 
 .greeting {
   display: block;
-  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  font-size: var(--text-hero-greeting);
   font-weight: 500;
   color: var(--color-text-secondary);
   margin-bottom: var(--space-2);
@@ -81,17 +81,18 @@
 .domainLine {
   display: block;
   margin-top: var(--space-3);
-  font-size: clamp(1.2rem, 2.3vw, 2rem);
+  font-size: var(--text-hero-domain);
   font-weight: 600;
   color: var(--color-accent);
-  line-height: 1.25;
+  line-height: var(--leading-snug);
 }
 
 .summary {
-  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  font-size: var(--text-hero-summary);
+  line-height: var(--leading-normal);
   color: var(--color-text-secondary);
   margin-bottom: var(--space-6);
-  max-width: 42rem;
+  max-width: 44rem;
 }
 
 .actions {
