@@ -17,7 +17,7 @@
 
 .glassBar {
   pointer-events: auto;
-  max-width: var(--container-max);
+  max-width: 58rem;
   margin-inline: auto;
   padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
   border-radius: var(--radius-full);
